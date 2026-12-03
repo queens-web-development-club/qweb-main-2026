@@ -25,7 +25,10 @@ export function Term() {
     {isLoading && <p className="term-feedback">Loading events...</p>}
     {!isLoading && error && <p className="term-feedback term-feedback--error" role="alert">{error}</p>}
     {!isLoading && !error && events.length === 0 && <p className="term-feedback">No events have been scheduled yet.</p>}
-    {!isLoading && !error && events.length > 0 && <>
+    {!isLoading && !error && events.length > 0 && !nextEvent && upcomingEvents.length === 0 && (
+      <p className="term-feedback">All events for this term have wrapped up — check back next term for upcoming sessions.</p>
+    )}
+    {!isLoading && !error && events.length > 0 && (nextEvent || upcomingEvents.length > 0) && <>
       {nextEvent && <article className="term-featured" aria-label="Next upcoming event">
         <div className="term-featured__date"><span>{formatEventMonth(nextEvent.event_date)}</span><strong>{formatEventDay(nextEvent.event_date)}</strong><small>Session {String((nextRow?.index ?? 0) + 1).padStart(2, '0')}</small></div>
         <div className="term-featured__body"><h3>{nextEvent.event_name}</h3><p className="term-featured__description">{nextEvent.description}</p><EventMeta event={nextEvent} /></div>

@@ -12,7 +12,20 @@ import { isSupabaseConfigured } from './supabase';
  * repository would drift from the dates the club actually announces.
  */
 let pending: ReturnType<typeof getTermEvents> | null = null;
-const loadEvents = () => (pending ??= getTermEvents());
+const loadEvents = () => {
+  if (!pending) {
+    pending = getTermEvents()
+      .then((res) => {
+        if (res.error) pending = null;
+        return res;
+      })
+      .catch((err) => {
+        pending = null;
+        throw err;
+      });
+  }
+  return pending;
+};
 
 export type TermEventsState = { events: TermEvent[]; isLoading: boolean; error: string };
 
