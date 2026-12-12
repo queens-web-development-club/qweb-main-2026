@@ -18,7 +18,7 @@
     "@vitejs/plugin-react": "^6.1.0",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
-    "vite": "^8.2.2"
+    "vite": "^8.2.6"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",
@@ -28,5 +28,8 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "overrides": {
+    "source-map-js": "^1.2.2"
   }
 }
