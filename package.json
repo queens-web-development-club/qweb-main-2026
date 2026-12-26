@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/build.mjs",
     "preview": "vite preview",
     "test": "vitest run",
     "upload:sponsor-logos": "node scripts/upload-sponsor-logos.mjs",

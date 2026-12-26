@@ -4,6 +4,14 @@ import './NotFound.css';
 export function NotFound() {
   useEffect(() => {
     document.title = 'Page not found | QWEB';
+
+    let robots = document.head.querySelector('meta[name="robots"]');
+    if (!robots) {
+      robots = document.createElement('meta');
+      robots.setAttribute('name', 'robots');
+      document.head.appendChild(robots);
+    }
+    robots.setAttribute('content', 'noindex');
   }, []);
 
   return <main className="not-found">

@@ -60,6 +60,9 @@ jobs:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || vars.VITE_SUPABASE_ANON_KEY }}
 
+      # The build injects upcoming event JSON-LD into dist/index.html when the
+      # public Supabase credentials are present. A missing key or a failed
+      # request skips that markup and still produces a deployable site.
       - run: npm run build -- --base="${{ steps.base.outputs.path }}"
         env:
           VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || vars.VITE_SUPABASE_URL }}
@@ -67,8 +70,11 @@ jobs:
 
       # Pages serves 404.html with a real 404 status, so the club's own
       # not-found screen renders without the status lying about it.
+      # Copy the finished homepage, including any event JSON-LD, then mark
+      # only that copy noindex.
       - run: |
           cp dist/index.html dist/404.html
+          node scripts/noindex-404.mjs
           touch dist/.nojekyll
 
       - uses: actions/configure-pages@v5
