@@ -1,6 +1,6 @@
 import './Join.css';
 
-const DISCORD_INVITE = 'https://discord.gg/3Zpw49BVrh';
+export const DISCORD_INVITE = 'https://discord.gg/3Zpw49BVrh';
 const CLUB_EMAIL = 'qweb@queensu.ca';
 export const DIRECTOR_FORM = 'https://forms.gle/F21U1EmAcFkuwXio8';
 

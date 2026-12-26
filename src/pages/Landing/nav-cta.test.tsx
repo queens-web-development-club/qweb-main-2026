@@ -7,11 +7,11 @@ import { Landing } from './Landing';
 
 beforeEach(() => { vi.stubGlobal('React', React); });
 
-it('opens the application form in a new tab from the Join QWEB button', () => {
+it('opens the club Discord in a new tab from the Join QWEB button', () => {
   const html = renderToStaticMarkup(<Landing />);
   const cta = html.match(/<a class="nav-cta"[^>]*>Join QWEB<\/a>/);
   expect(cta).not.toBeNull();
-  expect(cta![0]).toContain('href="https://forms.gle/F21U1EmAcFkuwXio8"');
+  expect(cta![0]).toContain('href="https://discord.gg/3Zpw49BVrh"');
   expect(cta![0]).toContain('target="_blank"');
   expect(cta![0]).toContain('rel="noreferrer"');
 });
