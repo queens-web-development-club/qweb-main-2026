@@ -94,6 +94,10 @@ Without a custom domain the site is served from `https://<org>.github.io/<repo>/
 
 `dist/index.html` is copied to `dist/404.html`, so an unknown path gets a real 404 status from GitHub *and* renders the club's own not-found screen rather than GitHub's.
 
+### Search engines and AI agents
+
+`public/robots.txt` allows every crawler. `index.html` carries JSON-LD structured data describing the club; it sits in the HTML because many crawlers never run JavaScript. If a social link, the Discord invite, or the site's address changes, update the JSON-LD too: `src/structured-data.test.ts` fails when its links or description stop matching the site.
+
 ### What GitHub Pages cannot do
 
 Pages serves static files and cannot send response headers. The Content-Security-Policy therefore travels in a `<meta http-equiv>` tag in `index.html`, which browsers honour for everything except `frame-ancestors`. These protections are **not available on Pages at any effort**, and the gate in `TODOS.md` stays open for as long as the site is hosted there:

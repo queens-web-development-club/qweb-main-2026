@@ -17,6 +17,47 @@
     />
     <title>Queen's Web Development Club</title>
     <meta name="description" content="Student-run web development at Queen's University in Kingston, Ontario. Workshops, build nights, and client projects — no experience required." />
+    <!--
+      Facts about the club for search engines and AI agents. This lives here, not
+      in a React component, because many crawlers never run JavaScript. Keep it to
+      facts that rarely change: events and the team live in the database.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://www.qweb.dev/#organization",
+            "name": "Queen's Web Development Club",
+            "alternateName": "QWEB",
+            "url": "https://www.qweb.dev/",
+            "description": "Student-run web development at Queen's University in Kingston, Ontario. Workshops, build nights, and client projects — no experience required.",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Kingston",
+              "addressRegion": "ON",
+              "addressCountry": "CA"
+            },
+            "sameAs": [
+              "https://www.instagram.com/qweb_club/",
+              "https://github.com/queens-web-development-club",
+              "https://www.linkedin.com/company/qweb-queens-university-website-development/",
+              "https://discord.gg/3Zpw49BVrh"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.qweb.dev/#website",
+            "name": "Queen's Web Development Club",
+            "alternateName": "QWEB",
+            "url": "https://www.qweb.dev/",
+            "inLanguage": "en-CA",
+            "publisher": { "@id": "https://www.qweb.dev/#organization" }
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <!--

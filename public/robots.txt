@@ -1,0 +1,4 @@
+# QWEB is a public site and wants to be found, so every crawler is welcome,
+# including AI search and training bots.
+User-agent: *
+Allow: /
