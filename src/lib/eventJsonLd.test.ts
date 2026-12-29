@@ -13,12 +13,19 @@ const event = (overrides: Partial<TermEvent> & Pick<TermEvent, 'id' | 'event_dat
 const term = [
   event({ id: 'past', event_date: '2026-09-01' }),
   event({ id: 'today', event_date: '2026-09-12' }),
-  event({ id: 'later', event_date: '2026-10-17', event_location: null }),
+  event({ id: 'later', event_date: '2026-10-17' }),
+  event({ id: 'unplaced', event_date: '2026-10-24', event_location: null }),
+  event({ id: 'blank', event_date: '2026-10-31', event_location: '   ' }),
 ];
 
 describe('eventsToJsonLd', () => {
   it('keeps today and later events and drops finished ones', () => {
     expect(eventsToJsonLd(term, '2026-09-12').map((item) => item.name)).toEqual(['today', 'later']);
+  });
+
+  it('drops upcoming events that have no location', () => {
+    expect(eventsToJsonLd(term, '2026-09-12').map((item) => item.name)).not.toContain('unplaced');
+    expect(eventsToJsonLd(term, '2026-09-12').map((item) => item.name)).not.toContain('blank');
   });
 
   it('uses the date alone as startDate when the time is free text', () => {
@@ -27,10 +34,10 @@ describe('eventsToJsonLd', () => {
     expect(mapped.startDate).not.toContain('6:00');
   });
 
-  it('omits location when the row has none', () => {
+  it('publishes the stored location for every included event', () => {
     const mapped = eventsToJsonLd(term, '2026-09-12');
-    expect(mapped[0].location?.name).toBe('Kinesiology Building, Room 100');
-    expect(mapped[1].location).toBeUndefined();
+    expect(mapped).toHaveLength(2);
+    expect(mapped.every((item) => item.location.name === 'Kinesiology Building, Room 100')).toBe(true);
   });
 
   it('returns an empty list when every event is finished', () => {

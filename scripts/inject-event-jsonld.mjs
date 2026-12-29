@@ -88,7 +88,7 @@ try {
   ]);
   const graph = eventJsonLdGraph(events);
   if (!graph) {
-    skip('no upcoming term_events rows.');
+    skip('no upcoming term_events rows with a location.');
     process.exit(0);
   }
   writeFileSync(htmlPath, inject(html, graph));

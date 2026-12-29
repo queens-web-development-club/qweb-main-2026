@@ -11,7 +11,7 @@ export type EventJsonLd = {
   startDate: string;
   eventStatus: 'https://schema.org/EventScheduled';
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode';
-  location?: {
+  location: {
     '@type': 'Place';
     name: string;
     address: {
@@ -32,40 +32,39 @@ export type EventJsonLdGraph = {
   '@graph': EventJsonLd[];
 };
 
-/** Upcoming rows only. `event_time` is free text, so `startDate` stays a date. */
+/**
+ * Upcoming rows that have a location. Google requires `location` for event
+ * results, so a row with no place is left out rather than published incomplete.
+ * `event_time` is free text, so `startDate` stays a date.
+ */
 export function eventsToJsonLd(events: TermEvent[], today = todayKey()): EventJsonLd[] {
-  return events
-    .filter((event) => event.event_date >= today)
-    .map((event) => {
-      const item: EventJsonLd = {
-        '@type': 'Event',
-        name: event.event_name,
-        description: event.description,
-        startDate: event.event_date,
-        eventStatus: 'https://schema.org/EventScheduled',
-        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-        organizer: {
-          '@type': 'Organization',
-          name: ORGANIZER_NAME,
-          url: SITE_URL,
+  return events.flatMap((event) => {
+    const location = event.event_location?.trim();
+    if (event.event_date < today || !location) return [];
+
+    return [{
+      '@type': 'Event',
+      name: event.event_name,
+      description: event.description,
+      startDate: event.event_date,
+      eventStatus: 'https://schema.org/EventScheduled',
+      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+      location: {
+        '@type': 'Place',
+        name: location,
+        address: {
+          '@type': 'PostalAddress',
+          addressLocality: 'Kingston',
+          addressRegion: 'ON',
         },
-      };
-
-      const location = event.event_location?.trim();
-      if (location) {
-        item.location = {
-          '@type': 'Place',
-          name: location,
-          address: {
-            '@type': 'PostalAddress',
-            addressLocality: 'Kingston',
-            addressRegion: 'ON',
-          },
-        };
-      }
-
-      return item;
-    });
+      },
+      organizer: {
+        '@type': 'Organization',
+        name: ORGANIZER_NAME,
+        url: SITE_URL,
+      },
+    }];
+  });
 }
 
 export function eventJsonLdGraph(events: TermEvent[], today = todayKey()): EventJsonLdGraph | null {
